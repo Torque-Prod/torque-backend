@@ -82,7 +82,8 @@ public class DataInitializer implements CommandLineRunner {
                     MenuItem.builder().label("Menu Management").icon("pi pi-list").routerLink("/web/restaurant-menu").requiredPrivilege("MANAGE_INVENTORY").section("MAIN").orderIndex(4).build(),
                     MenuItem.builder().label("Kitchen Display").icon("pi pi-desktop").routerLink("/web/kds").requiredPrivilege("VIEW_INVENTORY").section("MAIN").orderIndex(5).build(),
                     MenuItem.builder().label("Staff Access").icon("pi pi-id-card").routerLink("/web/staff").requiredPrivilege("MANAGE_ROLES").section("SYSTEM").orderIndex(1).build(),
-                    MenuItem.builder().label("Role Management").icon("pi pi-users").routerLink("/web/roles").requiredPrivilege("MANAGE_ROLES").section("SYSTEM").orderIndex(2).build()
+                    MenuItem.builder().label("Role Management").icon("pi pi-users").routerLink("/web/roles").requiredPrivilege("MANAGE_ROLES").section("SYSTEM").orderIndex(2).build(),
+                    MenuItem.builder().label("User Management").icon("pi pi-user").routerLink("/web/users").requiredPrivilege("MANAGE_ROLES").section("SYSTEM").orderIndex(3).build()
                 ));
             } else {
                 // REPAIR_CENTER (default)
@@ -94,7 +95,8 @@ public class DataInitializer implements CommandLineRunner {
                     MenuItem.builder().label("POS & Sales").icon("pi pi-shopping-cart").routerLink("/web/sales").requiredPrivilege("VIEW_INVENTORY").section("MAIN").orderIndex(5).build(),
                     MenuItem.builder().label("Statuses").icon("pi pi-tag").routerLink("/web/settings?tab=statuses").requiredPrivilege("MANAGE_ROLES").section("SYSTEM").orderIndex(1).build(),
                     MenuItem.builder().label("Staff Access").icon("pi pi-id-card").routerLink("/web/staff").requiredPrivilege("MANAGE_ROLES").section("SYSTEM").orderIndex(2).build(),
-                    MenuItem.builder().label("Role Management").icon("pi pi-users").routerLink("/web/roles").requiredPrivilege("MANAGE_ROLES").section("SYSTEM").orderIndex(3).build()
+                    MenuItem.builder().label("Role Management").icon("pi pi-users").routerLink("/web/roles").requiredPrivilege("MANAGE_ROLES").section("SYSTEM").orderIndex(3).build(),
+                    MenuItem.builder().label("User Management").icon("pi pi-user").routerLink("/web/users").requiredPrivilege("MANAGE_ROLES").section("SYSTEM").orderIndex(4).build()
                 ));
             }
         }
@@ -109,6 +111,20 @@ public class DataInitializer implements CommandLineRunner {
                     .requiredPrivilege("VIEW_INVENTORY")
                     .section("MAIN")
                     .orderIndex(5)
+                    .build()
+            );
+        }
+
+        // Ensure User Management link exists
+        if (!menuItemRepository.existsByRouterLink("/web/users")) {
+            menuItemRepository.save(
+                MenuItem.builder()
+                    .label("User Management")
+                    .icon("pi pi-user")
+                    .routerLink("/web/users")
+                    .requiredPrivilege("MANAGE_ROLES")
+                    .section("SYSTEM")
+                    .orderIndex(4)
                     .build()
             );
         }

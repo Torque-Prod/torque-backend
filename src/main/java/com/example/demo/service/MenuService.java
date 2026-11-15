@@ -35,6 +35,34 @@ public class MenuService {
 
         List<MenuItem> allMenus = menuItemRepository.findAllByOrderBySectionAscOrderIndexAsc();
 
+        boolean hasUsersMenu = allMenus.stream().anyMatch(m -> "/web/users".equals(m.getRouterLink()));
+        if (!hasUsersMenu) {
+            try {
+                MenuItem userMenu = MenuItem.builder()
+                        .label("User Management")
+                        .icon("pi pi-user")
+                        .routerLink("/web/users")
+                        .requiredPrivilege("MANAGE_ROLES")
+                        .section("SYSTEM")
+                        .orderIndex(4)
+                        .build();
+                menuItemRepository.save(userMenu);
+                allMenus = menuItemRepository.findAllByOrderBySectionAscOrderIndexAsc();
+            } catch (Exception e) {
+                // In case of any concurrent issue or read-only restriction, append dynamically
+                MenuItem userMenu = MenuItem.builder()
+                        .label("User Management")
+                        .icon("pi pi-user")
+                        .routerLink("/web/users")
+                        .requiredPrivilege("MANAGE_ROLES")
+                        .section("SYSTEM")
+                        .orderIndex(4)
+                        .build();
+                allMenus = new java.util.ArrayList<>(allMenus);
+                allMenus.add(userMenu);
+            }
+        }
+
         // If no user is authenticated, return empty or safe menus
         if (authentication == null || !authentication.isAuthenticated()) {
             return allMenus.stream()
